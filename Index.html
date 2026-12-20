@@ -1,0 +1,853 @@
+
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ConcertLive – descoperă artiștii, programul concertului, biletele și toate informațiile necesare pentru o seară de muzică live.">
+  <meta name="author" content="Capitolina">
+  <title>ConcertLive – Muzică și experiențe live</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #292929;
+      line-height: 1.7;
+      padding-top: 70px;
+    }
+
+    section {
+      padding: 65px 0;
+    }
+
+    section h2 {
+      font-weight: 700;
+      margin-bottom: 30px;
+      color: #292929;
+    }
+
+    section h3 {
+      font-weight: 600;
+      color: #333;
+    }
+
+    .carousel-img {
+      height: 520px;
+      object-fit: cover;
+      width: 100%;
+    }
+
+    .card-img-top {
+      height: 220px;
+      object-fit: cover;
+    }
+
+    .card {
+      border: none;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card-body {
+      padding: 22px;
+    }
+
+    .about-img {
+      width: 100%;
+      max-height: 350px;
+      object-fit: cover;
+      border-radius: 12px;
+    }
+
+    .experience-box {
+      background-color: #fff;
+      padding: 25px;
+      border-radius: 12px;
+      height: 100%;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+    }
+
+    .experience-box i {
+      font-size: 30px;
+      color: #dc3545;
+      margin-bottom: 15px;
+    }
+
+    .ticket-price {
+      font-size: 27px;
+      font-weight: bold;
+      color: #dc3545;
+      margin: 15px 0;
+    }
+
+    footer {
+      background-color: #222;
+      color: #fff;
+      padding: 35px 0;
+    }
+
+    footer a {
+      color: #fff;
+      margin: 0 12px;
+      font-size: 20px;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      color: #dc3545;
+    }
+
+    .section-intro {
+      max-width: 750px;
+      margin: 0 auto 35px;
+      text-align: center;
+    }
+
+    @media (max-width: 768px) {
+      .carousel-img {
+        height: 300px;
+      }
+
+      section {
+        padding: 45px 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+  <div class="container">
+
+    <a class="navbar-brand fw-bold" href="index.html">
+      ConcertLive
+    </a>
+
+    <button class="navbar-toggler" type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#navbarNavAlt"
+      aria-controls="navbarNavAlt"
+      aria-expanded="false"
+      aria-label="Deschide meniul de navigare">
+
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNavAlt">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item">
+          <a class="nav-link" href="#despre">Despre</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="#program">Program</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="#artisti">Artiști</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="#experienta">Experiență</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="#bilete">Bilete</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="#contact">Contact</a>
+        </li>
+      </ul>
+    </div>
+
+  </div>
+</nav>
+
+<header>
+  <div id="concertCarousel" class="carousel slide" data-bs-ride="carousel">
+
+    <div class="carousel-inner">
+
+      <div class="carousel-item active">
+        <img src="festival.jpg" class="d-block w-100 carousel-img"
+          alt="Publicul participă la un festival de muzică">
+      </div>
+
+      <div class="carousel-item">
+        <img src="audience2.jpg" class="d-block w-100 carousel-img"
+          alt="Spectatori care se bucură de concert">
+      </div>
+
+      <div class="carousel-item">
+        <img src="audience.jpg" class="d-block w-100 carousel-img"
+          alt="Atmosferă de concert și public entuziast">
+      </div>
+
+      <div class="carousel-item">
+        <img src="musician--1.jpg" class="d-block w-100 carousel-img"
+          alt="Muzician interpretând o piesă live">
+      </div>
+
+      <div class="carousel-item">
+        <img src="artist-violin.jpg" class="d-block w-100 carousel-img"
+          alt="Artistă interpretând muzică la vioară">
+      </div>
+
+    </div>
+
+    <button class="carousel-control-prev" type="button"
+      data-bs-target="#concertCarousel" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Imaginea anterioară</span>
+    </button>
+
+    <button class="carousel-control-next" type="button"
+      data-bs-target="#concertCarousel" data-bs-slide="next">
+      <span class="carousel-control-next-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Imaginea următoare</span>
+    </button>
+
+  </div>
+</header>
+
+<section id="despre" class="bg-light">
+
+  <div class="container">
+
+    <h2 class="text-center">Despre concert</h2>
+
+    <p class="section-intro">
+      ConcertLive este un eveniment dedicat tuturor iubitorilor de muzică,
+      care își doresc să descopere artiști talentați și să se bucure
+      de experiența unui concert live.
+    </p>
+
+    <div class="row align-items-center g-4">
+
+      <div class="col-md-6">
+
+        <h3>O seară plină de muzică și energie</h3>
+
+        <p>
+          Concertul nostru aduce împreună artiști renumiți și interpreți
+          talentați, pregătiți să ofere publicului o experiență muzicală
+          de neuitat. Pe parcursul evenimentului, participanții vor putea
+          asculta diferite stiluri muzicale, de la pop și rock până la
+          jazz și muzică electronică.
+        </p>
+
+        <p>
+          Scopul evenimentului este de a crea un spațiu în care muzica,
+          creativitatea și buna dispoziție se întâlnesc. Fiecare moment
+          este gândit pentru a oferi publicului ocazia de a se relaxa,
+          de a socializa și de a descoperi noi artiști.
+        </p>
+
+        <p>
+          Evenimentul se desfășoară într-un cadru prietenos și organizat,
+          fiind potrivit pentru persoanele care apreciază muzica live
+          și atmosfera concertelor.
+        </p>
+
+      </div>
+
+      <div class="col-md-6">
+
+        <img src="disc-muzica.jpg"
+          class="img-fluid about-img"
+          alt="Disc muzical reprezentativ pentru eveniment">
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<section id="program">
+
+  <div class="container">
+
+    <h2 class="text-center">Programul concertului</h2>
+
+    <p class="section-intro">
+      Evenimentul este organizat în mai multe momente muzicale,
+      astfel încât publicul să poată descoperi fiecare artist
+      și fiecare stil muzical prezent pe scenă.
+    </p>
+
+    <div class="row g-4">
+
+      <div class="col-md-6">
+
+        <h3>Momentele principale</h3>
+
+        <ol>
+          <li>Deschiderea evenimentului și primirea participanților.</li>
+          <li>Primele reprezentații ale artiștilor invitați.</li>
+          <li>Momente muzicale susținute de trupele participante.</li>
+          <li>Concertele artiștilor principali.</li>
+          <li>Încheierea evenimentului într-o atmosferă festivă.</li>
+        </ol>
+
+      </div>
+
+      <div class="col-md-6">
+
+        <h3>Ce vei putea descoperi?</h3>
+
+        <ul>
+          <li>Interpretări muzicale live.</li>
+          <li>Genuri muzicale diferite.</li>
+          <li>Artiști și formații talentate.</li>
+          <li>O atmosferă plină de energie.</li>
+          <li>O experiență de neuitat alături de prieteni.</li>
+        </ul>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<section id="artisti" class="bg-light">
+
+  <div class="container">
+
+    <h2 class="text-center">Artiștii invitați</h2>
+
+    <p class="section-intro">
+      Pe scena ConcertLive vor urca artiști din diferite genuri muzicale.
+      Fiecare interpret va contribui la diversitatea programului și
+      la atmosfera specială a evenimentului.
+    </p>
+
+    <h3 class="mb-4">Artiști principali</h3>
+
+    <div class="row g-4 mb-5">
+
+      <div class="col-md-6">
+
+        <div class="card h-100">
+
+          <img src="artist-musician3.jpg"
+            class="card-img-top"
+            alt="Matei Night, interpret de muzică pop și rock">
+
+          <div class="card-body">
+
+            <h4 class="card-title">Matei Night</h4>
+
+            <p class="card-text">
+              Gen muzical: Pop / Rock
+            </p>
+
+            <p>
+              Un artist care aduce pe scenă energia muzicii pop și rock,
+              oferind publicului momente dinamice și interpretări pline
+              de expresivitate.
+            </p>
+
+            <span class="badge bg-success">Disponibil</span>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <div class="col-md-6">
+
+        <div class="card h-100">
+
+          <img src="artist-band.jpg"
+            class="card-img-top"
+            alt="Milo Rivers, artist de muzică jazz și soul">
+
+          <div class="card-body">
+
+            <h4 class="card-title">Milo Rivers</h4>
+
+            <p class="card-text">
+              Gen muzical: Jazz / Soul
+            </p>
+
+            <p>
+              Repertoriul său este inspirat din stilurile jazz și soul,
+              oferind o atmosferă relaxantă și interpretări muzicale
+              deosebite.
+            </p>
+
+            <span class="badge bg-success">Disponibil</span>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <h3 class="mb-4">Artiști invitați</h3>
+
+    <div class="row g-4">
+
+      <div class="col-md-3">
+
+        <div class="card h-100">
+
+          <img src="artist-violin.jpg"
+            class="card-img-top"
+            alt="Nova Star, interpretă la vioară">
+
+          <div class="card-body">
+
+            <h4 class="card-title">Nova Star</h4>
+
+            <p class="card-text">
+              Gen muzical: Instrumental
+            </p>
+
+            <p>
+              Un moment muzical special, în care vioara devine
+              instrumentul principal al spectacolului.
+            </p>
+
+            <span class="badge bg-info text-dark">Nou</span>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="col-md-3">
+
+        <div class="card h-100">
+
+          <img src="artist-band1.jpg"
+            class="card-img-top"
+            alt="Eliot Black, interpret de muzică rock">
+
+          <div class="card-body">
+
+            <h4 class="card-title">Eliot Black</h4>
+
+            <p class="card-text">
+              Gen muzical: Rock
+            </p>
+
+            <p>
+              Reprezintă energia muzicii rock și aduce un plus
+              de dinamism programului concertului.
+            </p>
+
+            <span class="badge bg-success">Disponibil</span>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="col-md-3">
+
+        <div class="card h-100">
+
+          <img src="artist-pop.jpg"
+            class="card-img-top"
+            alt="Siena Glow, interpretă de muzică pop">
+
+          <div class="card-body">
+
+            <h4 class="card-title">Siena Glow</h4>
+
+            <p class="card-text">
+              Gen muzical: Pop
+            </p>
+
+            <p>
+              Un repertoriu modern, potrivit pentru iubitorii
+              muzicii pop și ai melodiilor ritmate.
+            </p>
+
+            <span class="badge bg-warning text-dark">Ofertă specială</span>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="col-md-3">
+
+        <div class="card h-100">
+
+          <img src="artist-dj.jpg"
+            class="card-img-top"
+            alt="Axel Storm, DJ de muzică electronică">
+
+          <div class="card-body">
+
+            <h4 class="card-title">Axel Storm</h4>
+
+            <p class="card-text">
+              Gen muzical: Electronic
+            </p>
+
+            <p>
+              Ritmuri electronice și o atmosferă dinamică
+              pentru iubitorii muzicii moderne.
+            </p>
+
+            <span class="badge bg-info text-dark">Nou</span>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<section id="experienta">
+
+  <div class="container">
+
+    <h2 class="text-center">Experiența concertului</h2>
+
+    <p class="section-intro">
+      ConcertLive nu înseamnă doar muzică, ci și ocazia de a petrece
+      timp alături de prieteni, de a descoperi artiști noi și de a
+      crea amintiri frumoase.
+    </p>
+
+    <div class="row g-4">
+
+      <div class="col-md-4">
+
+        <div class="experience-box text-center">
+
+          <i class="fas fa-music" aria-hidden="true"></i>
+
+          <h3> Muzică live </h3>
+
+          <p>
+            Bucură-te de interpretări live și de o varietate
+            de genuri muzicale, prezentate de artiști invitați.
+          </p>
+
+        </div>
+
+      </div>
+
+      <div class="col-md-4">
+
+        <div class="experience-box text-center">
+
+          <i class="fas fa-users" aria-hidden="true"></i>
+
+          <h3>Atmosferă specială</h3>
+
+          <p>
+            Împarte experiența concertului cu alți iubitori de muzică
+            și bucură-te de energia publicului.
+          </p>
+
+        </div>
+
+      </div>
+
+      <div class="col-md-4">
+
+        <div class="experience-box text-center">
+
+          <i class="fas fa-star" aria-hidden="true"></i>
+
+          <h3>Momente memorabile</h3>
+
+          <p>
+            Descoperă artiști noi și transformă o seară obișnuită
+            într-o experiență de care îți vei aminti.
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<section id="bilete" class="bg-light">
+
+  <div class="container">
+
+    <h2 class="text-center">Bilete și prețuri</h2>
+
+    <p class="section-intro">
+      Alege categoria de bilet potrivită și pregătește-te pentru
+      o seară de muzică și divertisment. Sunt disponibile trei
+      variante de acces, fiecare cu beneficii diferite.
+    </p>
+
+    <div class="row g-4 text-center">
+
+      <div class="col-md-4">
+
+        <div class="card shadow-sm h-100">
+
+          <div class="card-body">
+
+            <h3 class="card-title">Standard</h3>
+
+            <p class="card-text">
+              O alegere potrivită pentru cei care doresc să
+              participe la concert și să se bucure de atmosfera
+              evenimentului.
+            </p>
+
+            <p class="ticket-price">100 RON</p>
+
+            <ul class="list-unstyled">
+              <li>Acces general</li>
+              <li>Loc în picioare</li>
+              <li>Participare la concert</li>
+            </ul>
+
+            <span class="badge bg-success">Disponibil</span>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="col-md-4">
+
+        <div class="card shadow-sm h-100">
+
+          <div class="card-body">
+
+            <h3 class="card-title">VIP</h3>
+
+            <p class="card-text">
+              Pentru cei care își doresc o experiență mai apropiată
+              de artiști și o poziție avantajoasă în cadrul concertului.
+            </p>
+
+            <p class="ticket-price">250 RON</p>
+
+            <ul class="list-unstyled">
+              <li>Locuri în față</li>
+              <li>Meet & Greet cu artiștii</li>
+              <li>Experiență VIP</li>
+            </ul>
+
+            <span class="badge bg-warning text-dark">Ofertă specială</span>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="col-md-4">
+
+        <div class="card shadow-sm h-100">
+
+          <div class="card-body">
+
+            <h3 class="card-title">Premium</h3>
+
+            <p class="card-text">
+              O variantă dedicată participanților care doresc
+              acces la zone speciale și o experiență exclusivă.
+            </p>
+
+            <p class="ticket-price">500 RON</p>
+
+            <ul class="list-unstyled">
+              <li>Locuri premium</li>
+              <li>Acces backstage</li>
+              <li>Experiență specială</li>
+            </ul>
+
+            <span class="badge bg-success">Disponibil</span>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<section id="contact">
+
+  <div class="container">
+
+    <h2 class="text-center">Contact</h2>
+
+    <p class="section-intro">
+      Pentru informații suplimentare despre eveniment, bilete
+      sau participarea artiștilor, ne poți contacta folosind
+      datele de mai jos sau formularul de contact.
+    </p>
+
+    <div class="row g-4">
+
+      <div class="col-md-6">
+
+        <h3>Informații de contact</h3>
+
+        <p>
+          <i class="fas fa-envelope me-2" aria-hidden="true"></i>
+          <strong>Email:</strong>
+          contact@concertlive.ro
+        </p>
+
+        <p>
+          <i class="fas fa-phone me-2" aria-hidden="true"></i>
+          <strong>Telefon:</strong>
+          +40 712 345 678
+        </p>
+
+        <p>
+          <i class="fas fa-map-marker-alt me-2" aria-hidden="true"></i>
+          <strong>Adresă:</strong>
+          Strada Muzicii, Nr. 10, București
+        </p>
+
+        <p>
+          Echipa ConcertLive îți stă la dispoziție pentru
+          întrebări și informații legate de desfășurarea evenimentului.
+        </p>
+
+      </div>
+
+
+      <div class="col-md-6">
+
+        <h3>Trimite-ne un mesaj</h3>
+
+        <form>
+
+          <div class="mb-3">
+
+            <label for="nume" class="form-label">Nume și prenume</label>
+
+            <input type="text"
+              class="form-control"
+              id="nume"
+              name="nume"
+              placeholder="Introdu numele tău"
+              required>
+
+          </div>
+
+
+          <div class="mb-3">
+
+            <label for="email" class="form-label">Adresă de email</label>
+
+            <input type="email"
+              class="form-control"
+              id="email"
+              name="email"
+              placeholder="Introdu adresa ta de email"
+              required>
+
+          </div>
+
+
+          <div class="mb-3">
+
+            <label for="mesaj" class="form-label">Mesaj</label>
+
+            <textarea class="form-control"
+              id="mesaj"
+              name="mesaj"
+              rows="4"
+              placeholder="Scrie mesajul tău aici..."
+              required></textarea>
+
+          </div>
+
+          <button type="submit" class="btn btn-dark w-100">
+            Trimite mesajul
+          </button>
+
+        </form>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<footer class="text-center">
+
+  <div class="container">
+
+    <h3 class="text-white mb-3">ConcertLive</h3>
+
+    <p>
+      Muzică, energie și experiențe de neuitat.
+    </p>
+
+    <div class="mb-3">
+
+      <a href="#" aria-label="Facebook">
+        <i class="fab fa-facebook-f"></i>
+      </a>
+
+      <a href="#" aria-label="Instagram">
+        <i class="fab fa-instagram"></i>
+      </a>
+
+      <a href="#" aria-label="WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+      </a>
+
+    </div>
+
+    <p class="mb-0">
+      &copy; 2026 ConcertLive. Toate drepturile rezervate.
+    </p>
+
+  </div>
+
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
